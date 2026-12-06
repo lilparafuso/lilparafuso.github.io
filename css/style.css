@@ -1,0 +1,714 @@
+/* =====================================================================
+   GUILHERME YAURI · MmM3 — folha de estilo
+   Organização:
+     1. Variáveis (cores, fontes)       6. Tracklist
+     2. Base / reset                    7. Gostos (papéis)
+     3. Texturas (grão, xerox, rasgado) 8. Contato
+     4. Peças da colagem (fita, pixo,   9. Rodapé + selo
+        mira, tarja, selo)             10. Animações
+     5. Capa                           11. Telas maiores (media queries)
+                                       12. Movimento reduzido
+   "Mobile first": o CSS normal é pro celular; as @media (min-width)
+   no fim só ACRESCENTAM coisas quando a tela é maior.
+   ===================================================================== */
+
+/* ---------- 1. VARIÁVEIS ----------
+   Custom properties (--nome) ficam no :root e podem ser usadas em
+   qualquer lugar com var(--nome). Trocou aqui, troca no site inteiro. */
+:root {
+  --preto: #0a0a0b;
+  --neon: #b6ff1a;          /* verde-limão */
+  --vermelho: #e2231a;
+  --vermelho-escuro: #b3121f; /* vermelho mais escuro p/ texto em papel claro (contraste) */
+  --roxo: #5a189a;
+  --fita: #ffd60a;          /* amarelo da fita */
+  --papel: #efeadf;
+  --tinta: #141414;
+
+  --f-titulo: "Bungee", "Arial Black", sans-serif;
+  --f-cartaz: "Anton", "Impact", sans-serif;
+  --f-pixo: "Permanent Marker", "Comic Sans MS", cursive;
+  --f-maquina: "Special Elite", "Courier New", monospace;
+  --f-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Grão de filme feito com SVG: feTurbulence gera ruído aleatório.
+     Fica dentro de url(data:...), então não precisa de arquivo de imagem. */
+  --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Nuvens: mesmo truque, mas com frequência baixa (manchas grandes) */
+  --nuvens: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .016' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .55  0 0 0 0 .75  1.3 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; } /* largura inclui padding e borda */
+
+html { overflow-x: hidden; }
+@supports (overflow: clip) { html { overflow-x: clip; } } /* fitas inclinadas não criam rolagem de lado */
+
+body {
+  margin: 0;
+  background: var(--preto);
+  color: var(--papel);
+  font-family: var(--f-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Grão por cima da página inteira. pointer-events:none = não bloqueia cliques */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--grao);
+  opacity: .14; /* fraco o bastante pra não apagar fotos e texto */
+  pointer-events: none;
+  z-index: 100;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--neon); }
+h1, h2, h3, p, figure, ul, ol { margin: 0; }
+
+/* Contorno bem visível pra quem navega pelo teclado */
+:focus-visible { outline: 3px solid var(--fita); outline-offset: 3px; }
+
+/* Texto só pra leitor de tela (some da tela, mas continua no HTML) */
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.pular {
+  position: absolute; left: 1rem; top: -4rem; z-index: 200;
+  background: var(--fita); color: #000; padding: .6rem 1rem;
+  font-family: var(--f-cartaz); text-transform: uppercase;
+}
+.pular:focus { top: 1rem; }
+
+/* ---------- 3. TEXTURAS ---------- */
+
+/* Bordas de papel rasgado: clip-path corta o elemento num polígono
+   cheio de pontinhos irregulares (gerados uma vez e colados aqui). */
+.rasgado--a { clip-path: polygon(0.0% 1.4%, 5.6% 2.1%, 11.1% 2.5%, 16.7% 0.8%, 22.2% 2.0%, 27.8% 1.8%, 33.3% 1.7%, 38.9% 0.3%, 44.4% 0.1%, 50.0% 1.0%, 55.6% 1.9%, 61.1% 0.7%, 66.7% 1.3%, 72.2% 0.8%, 77.8% 2.2%, 83.3% 2.5%, 88.9% 1.0%, 94.4% 2.6%, 100.0% 0.2%, 99.5% 5.6%, 99.7% 11.1%, 97.8% 16.7%, 99.2% 22.2%, 98.9% 27.8%, 99.9% 33.3%, 97.9% 38.9%, 98.8% 44.4%, 99.7% 50.0%, 99.1% 55.6%, 98.2% 61.1%, 97.6% 66.7%, 99.8% 72.2%, 98.6% 77.8%, 100.0% 83.3%, 97.8% 88.9%, 99.5% 94.4%, 99.5% 100.0%, 94.4% 99.8%, 88.9% 97.4%, 83.3% 98.4%, 77.8% 97.5%, 72.2% 99.4%, 66.7% 98.3%, 61.1% 99.9%, 55.6% 98.4%, 50.0% 99.4%, 44.4% 99.7%, 38.9% 98.0%, 33.3% 98.8%, 27.8% 99.9%, 22.2% 98.8%, 16.7% 98.3%, 11.1% 98.1%, 5.6% 99.4%, 0.0% 97.9%, 1.6% 94.4%, 1.4% 88.9%, 1.4% 83.3%, 0.3% 77.8%, 1.7% 72.2%, 2.4% 66.7%, 0.8% 61.1%, 0.9% 55.6%, 2.4% 50.0%, 1.5% 44.4%, 0.7% 38.9%, 0.0% 33.3%, 2.0% 27.8%, 0.9% 22.2%, 1.2% 16.7%, 0.7% 11.1%, 1.6% 5.6%); }
+.rasgado--b { clip-path: polygon(0.0% 1.9%, 5.6% 0.8%, 11.1% 0.2%, 16.7% 2.6%, 22.2% 2.4%, 27.8% 0.1%, 33.3% 1.5%, 38.9% 1.8%, 44.4% 1.0%, 50.0% 1.9%, 55.6% 2.5%, 61.1% 1.5%, 66.7% 1.0%, 72.2% 0.5%, 77.8% 0.7%, 83.3% 0.4%, 88.9% 0.3%, 94.4% 0.6%, 100.0% 2.2%, 98.8% 5.6%, 99.5% 11.1%, 99.8% 16.7%, 99.5% 22.2%, 97.5% 27.8%, 99.8% 33.3%, 97.6% 38.9%, 99.4% 44.4%, 99.6% 50.0%, 99.1% 55.6%, 98.4% 61.1%, 97.6% 66.7%, 97.6% 72.2%, 99.1% 77.8%, 98.0% 83.3%, 98.8% 88.9%, 98.1% 94.4%, 97.8% 100.0%, 94.4% 98.2%, 88.9% 99.3%, 83.3% 98.7%, 77.8% 98.4%, 72.2% 98.7%, 66.7% 98.8%, 61.1% 98.7%, 55.6% 98.6%, 50.0% 99.9%, 44.4% 99.4%, 38.9% 98.0%, 33.3% 98.2%, 27.8% 97.9%, 22.2% 98.3%, 16.7% 97.5%, 11.1% 99.3%, 5.6% 98.9%, 0.0% 98.5%, 2.3% 94.4%, 0.9% 88.9%, 1.5% 83.3%, 2.4% 77.8%, 1.4% 72.2%, 1.6% 66.7%, 1.0% 61.1%, 2.6% 55.6%, 2.0% 50.0%, 0.8% 44.4%, 0.9% 38.9%, 1.5% 33.3%, 1.3% 27.8%, 1.4% 22.2%, 0.5% 16.7%, 1.5% 11.1%, 1.8% 5.6%); }
+.rasgado--c { clip-path: polygon(0.0% 2.0%, 5.6% 1.2%, 11.1% 1.2%, 16.7% 1.3%, 22.2% 1.4%, 27.8% 1.2%, 33.3% 0.0%, 38.9% 0.7%, 44.4% 2.6%, 50.0% 2.1%, 55.6% 1.2%, 61.1% 2.0%, 66.7% 0.5%, 72.2% 0.7%, 77.8% 1.3%, 83.3% 1.8%, 88.9% 0.1%, 94.4% 1.2%, 100.0% 2.4%, 99.0% 5.6%, 100.0% 11.1%, 97.7% 16.7%, 99.8% 22.2%, 99.6% 27.8%, 97.5% 33.3%, 98.8% 38.9%, 99.4% 44.4%, 98.0% 50.0%, 99.1% 55.6%, 99.6% 61.1%, 99.5% 66.7%, 98.5% 72.2%, 97.6% 77.8%, 98.8% 83.3%, 97.9% 88.9%, 98.8% 94.4%, 98.1% 100.0%, 94.4% 98.3%, 88.9% 98.8%, 83.3% 99.5%, 77.8% 99.9%, 72.2% 98.5%, 66.7% 97.4%, 61.1% 99.4%, 55.6% 98.3%, 50.0% 99.4%, 44.4% 99.6%, 38.9% 97.5%, 33.3% 99.3%, 27.8% 98.1%, 22.2% 98.2%, 16.7% 98.3%, 11.1% 98.8%, 5.6% 98.0%, 0.0% 98.7%, 0.7% 94.4%, 0.3% 88.9%, 0.6% 83.3%, 1.8% 77.8%, 0.8% 72.2%, 0.5% 66.7%, 1.0% 61.1%, 0.6% 55.6%, 2.6% 50.0%, 2.0% 44.4%, 0.4% 38.9%, 0.8% 33.3%, 1.1% 27.8%, 1.4% 22.2%, 1.0% 16.7%, 1.4% 11.1%, 2.0% 5.6%); }
+
+/* Foto impressa: moldura de papel + leve efeito de xerox na imagem */
+.foto {
+  background: var(--papel);
+  padding: .6rem .6rem 1rem;
+}
+.foto img {
+  width: 100%;
+  filter: contrast(1.12) saturate(.85);
+}
+
+/* Papel colado: cor de papel + grão + linhas fracas de fotocópia */
+.papel {
+  position: relative;
+  background-color: var(--papel);
+  /* 1ª camada: um véu da cor do papel que deixa o grão bem fraquinho (texto legível) */
+  background-image:
+    linear-gradient(rgba(239,234,223,.8), rgba(239,234,223,.8)),
+    var(--grao),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0 1px, transparent 1px 4px);
+  color: var(--tinta);
+  padding: 1.6rem 1.4rem;
+}
+.papel p + p { margin-top: .8rem; }
+.papel--escuro { background-color: #1a1a1a; background-image: var(--grao); color: var(--papel); }
+.papel--roxo   { background-color: var(--roxo); background-image: var(--grao); color: #fff; }
+
+/* Etiqueta escrita à mão (pixo) no topo dos papéis */
+.papel__etiqueta {
+  display: inline-block;
+  font-family: var(--f-pixo);
+  font-weight: 400;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  color: var(--vermelho-escuro);
+  transform: rotate(-2deg);
+  margin-bottom: .7rem;
+}
+.papel--escuro .papel__etiqueta { color: var(--neon); }
+.papel--roxo .papel__etiqueta   { color: var(--fita); }
+
+/* ---------- 4. PEÇAS DA COLAGEM ---------- */
+
+/* Fita amarela. O <span> tem o texto repetido; a div corta o excesso. */
+.fita {
+  --ang: -8deg;
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 2px, transparent 2px 9px),
+    var(--fita);
+  border-block: 3px solid #1a1a1a;
+  color: #000;
+  font-family: var(--f-cartaz);
+  font-size: clamp(.95rem, 3.6vw, 1.35rem);
+  letter-spacing: .14em;
+  line-height: 1;
+  padding: .45em 0;
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(0,0,0,.55);
+  transform: rotate(var(--ang));
+  animation: balancar 5s ease-in-out infinite alternate;
+  z-index: 4;
+}
+.fita span { display: inline-block; }
+.fita--1 { --ang: -14deg; top: 30%; }
+.fita--2 { --ang: 9deg;  top: 62%; animation-delay: -2.5s; }
+
+.fita--divisor {
+  --ang: -3deg;
+  position: relative;
+  left: auto;
+  width: 120%;
+  margin: 1rem -10%;
+}
+.fita--inversa { --ang: 2.5deg; animation-delay: -1.7s; }
+
+/* Pixo / tag */
+.pixo {
+  font-family: var(--f-pixo);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--neon);
+  /* sombra dura dá cara de tinta de spray em cima de parede */
+  text-shadow: 2px 2px 0 #000, 0 0 12px currentColor;
+  transform: rotate(-8deg);
+  display: inline-block;
+}
+.pixo--vermelho { color: var(--vermelho); }
+.pixo--vertical {
+  position: absolute;
+  right: -.4rem;
+  bottom: 10%;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 2.3rem;
+  z-index: 5;
+}
+.pixo--canto {
+  position: absolute;
+  right: 1rem;
+  bottom: .4rem;
+  font-size: 1.6rem;
+  text-shadow: none;
+  opacity: .85;
+}
+.pixo-txt { font-family: var(--f-pixo); color: var(--vermelho); }
+
+/* Alvo de mira */
+.mira {
+  position: absolute;
+  top: 6%;
+  right: 4%;
+  width: 30%;
+  max-width: 130px;
+  fill: none;
+  stroke: var(--vermelho);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px rgba(226,35,26,.7));
+  z-index: 5;
+}
+
+/* Tarja preta de "censurado" */
+.censura,
+.tarja {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  padding: .05em .7em;
+  transform: rotate(-1.5deg);
+  font-family: var(--f-maquina);
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  box-shadow: 3px 3px 0 var(--vermelho);
+}
+
+/* Selo "Código Explícito" (inspirado no selo de aviso de disco, mas com texto nosso).
+   Tudo em "em": mudando o font-size do .selo, ele inteiro aumenta/diminui. */
+.selo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  font-size: 1rem;
+  width: 11.5em;
+  background: #000;
+  color: #fff;
+  border: .2em solid #fff;
+  text-align: center;
+  font-family: var(--f-cartaz);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.selo__topo { font-size: .85em; letter-spacing: .35em; padding: .35em 0 .3em; }
+.selo__meio {
+  background: #fff;
+  color: #000;
+  font-size: 2.7em;
+  padding: .06em 0 .04em;
+  margin: 0 .1em;
+  letter-spacing: .02em;
+}
+.selo__base { font-size: 1.15em; letter-spacing: .18em; padding: .3em 0 .3em; }
+.selo--mini { font-size: .42rem; transform: rotate(4deg); }
+
+/* ---------- 5. CAPA ---------- */
+.capa {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh; /* svh = altura real da tela no celular (sem a barra do navegador) */
+  padding: 1rem 1rem 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* coluna nunca fica maior que a tela */
+  justify-items: center;
+  align-content: start;
+  gap: .5rem;
+  overflow: hidden;
+  isolation: isolate; /* cria uma "camada" própria pros z-index de dentro */
+}
+
+/* Céu de tempestade: vários gradientes empilhados + nuvens de ruído */
+.ceu {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 8%, rgba(123,44,191,.55), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 90% 30%, rgba(70,24,110,.6), transparent 60%),
+    radial-gradient(ellipse 90% 40% at 50% 100%, rgba(182,255,26,.14), transparent 70%),
+    linear-gradient(#150b22, #0a0a0b 75%);
+}
+.ceu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--nuvens);
+  background-size: cover;
+  opacity: .45;
+  mix-blend-mode: screen;
+}
+.raio {
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 46px;
+  fill: #e9dcff;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px #c9a8ff);
+  animation: relampago 7s infinite;
+}
+
+.capa__topo {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.capa__foto-area {
+  position: relative;
+  width: min(74vw, 330px);
+  margin-top: .5rem;
+}
+.capa__foto-area .foto { position: relative; z-index: 2; }
+
+/* Na capa as fitas ficam presas à área da foto e vazam pros lados */
+.capa__foto-area .fita { left: -60%; width: 220%; }
+
+.titulo-area {
+  position: relative;
+  z-index: 6;
+  margin-top: -3.2rem; /* o título "invade" a foto, como numa colagem */
+  text-align: center;
+  padding: 0 .25rem 1.6rem;
+}
+
+.chamas {
+  position: absolute;
+  left: -6%;
+  bottom: 1.4rem;
+  width: 112%;
+  height: 72%;
+  z-index: -1;
+  opacity: .95;
+  transform-origin: 50% 100%;
+  animation: chama 1.6s ease-in-out infinite alternate;
+}
+
+.titulo {
+  font-family: var(--f-titulo);
+  font-weight: 400;
+  font-size: clamp(2rem, 9.6vw, 4.2rem);
+  line-height: .92;
+  letter-spacing: .01em;
+}
+.titulo__linha {
+  display: block;
+  color: var(--neon); /* reserva, caso o navegador não suporte o efeito cromado */
+}
+.titulo__linha + .titulo__linha { font-size: 1.42em; }
+
+/* Efeito cromado: o fundo vira um gradiente metálico e "background-clip: text"
+   recorta esse fundo no formato das letras. A 1ª camada é a faixa de brilho
+   que anda da direita pra esquerda (animação "brilho"). */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .titulo__linha {
+    background-image:
+      linear-gradient(105deg, transparent 42%, rgba(255,255,255,.95) 50%, transparent 58%),
+      linear-gradient(180deg, #f8ffe0 0%, #cfff5c 28%, #4d9400 47%, #ecffb8 53%, #93e000 72%, #2a5000 100%);
+    background-size: 300% 100%, 100% 100%;
+    background-position: 160% 0, 0 0;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: .045em #000;   /* contorno preto */
+    paint-order: stroke fill;
+    filter: drop-shadow(0 .06em 0 #000) drop-shadow(.05em 0 0 #000) drop-shadow(0 0 .3em rgba(182,255,26,.35));
+    animation: brilho 5s ease-in-out infinite;
+  }
+  .titulo__linha + .titulo__linha { animation-delay: .35s; }
+}
+
+.aka {
+  display: inline-block;
+  background: #000;           /* tarja preta: texto legível em cima das chamas */
+  padding: .1rem .6rem;
+  margin-top: .5rem;
+  font-family: var(--f-maquina);
+  font-size: .95rem;
+  letter-spacing: .12em;
+  text-transform: lowercase;
+}
+.aka strong { color: var(--neon); font-weight: 400; }
+
+.subtitulo {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+}
+.subtitulo .tarja {
+  font-family: var(--f-pixo);
+  font-size: 1.9rem;
+  letter-spacing: .08em;
+  text-transform: none;
+  color: var(--neon);
+}
+.subtitulo__vol {
+  background: #000;
+  padding: .15rem .6rem;
+  font-family: var(--f-maquina);
+  font-size: .85rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+
+.aperta-play {
+  margin-top: 1.2rem;
+  font-family: var(--f-cartaz);
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: var(--papel);
+  text-decoration: none;
+  padding: .6rem 1rem; /* área de toque confortável */
+}
+.aperta-play:hover { color: var(--neon); }
+
+/* ---------- SEÇÕES (padrão) ---------- */
+.secao {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3.5rem 1.1rem;
+}
+.secao__titulo {
+  font-family: var(--f-cartaz);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.6rem, 12vw, 5rem);
+  line-height: 1;
+  letter-spacing: .02em;
+  text-shadow: 3px 3px 0 var(--roxo);
+}
+.secao__num {
+  display: inline-block;
+  font-family: var(--f-titulo);
+  font-size: .4em;
+  vertical-align: .9em;
+  background: var(--neon);
+  color: #000;
+  padding: .15em .35em;
+  transform: rotate(-6deg);
+  text-shadow: none;
+}
+.secao__sub {
+  font-family: var(--f-maquina);
+  color: #cfcabf;
+  margin: .3rem 0 2rem;
+}
+
+/* Intro */
+.intro { display: grid; gap: 1.6rem; }
+.intro .foto { width: min(80%, 340px); justify-self: center; }
+.intro .papel { padding-bottom: 2.6rem; }
+
+/* ---------- 6. TRACKLIST ---------- */
+.tracklist {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+  counter-reset: none;
+}
+.faixa {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .9rem;
+  padding: 1.2rem 1.1rem;
+  background-color: #121212;
+  background-image: var(--grao);
+  border: 2px solid #2a2a2a;
+  border-left: 6px solid var(--roxo);
+}
+.faixa--destaque {
+  border-color: var(--neon);
+  border-left-width: 6px;
+  box-shadow: 6px 6px 0 var(--vermelho);
+}
+.faixa--bonus { border-left-color: var(--fita); }
+.faixa__num {
+  font-family: var(--f-titulo);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--neon);
+}
+.faixa__corpo > * + * { margin-top: .6rem; }
+.faixa__nome {
+  font-family: var(--f-cartaz);
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.faixa__detalhes {
+  padding-left: 1.1rem;
+  font-size: .98rem;
+}
+.faixa__detalhes li::marker { content: "▸ "; color: var(--neon); }
+.faixa__feat {
+  font-family: var(--f-maquina);
+  font-size: .92rem;
+  color: #d8d3c8;
+}
+.feat {
+  color: #000;
+  background: var(--fita);
+  padding: 0 .35em;
+  margin-right: .3em;
+}
+.faixa__repo { font-family: var(--f-maquina); font-size: .92rem; }
+.bonus {
+  display: inline-block;
+  font-family: var(--f-pixo);
+  font-size: .8em;
+  text-transform: none;
+  color: var(--fita);
+  transform: rotate(-4deg);
+  margin-left: .2em;
+}
+
+/* Botão "ouvir a faixa" */
+.botao {
+  display: inline-block;
+  background: var(--neon);
+  color: #000;
+  text-decoration: none;
+  font-family: var(--f-cartaz);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  padding: .55rem 1rem;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0 var(--vermelho);
+  transition: transform .15s, box-shadow .15s;
+}
+.botao:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--vermelho); }
+
+/* ---------- 7. GOSTOS ---------- */
+.gostos { display: grid; gap: 1.4rem; }
+.gostos .foto { width: min(75%, 300px); justify-self: center; }
+
+.lista-tags {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: .6rem 0;
+}
+.lista-tags li {
+  font-family: var(--f-maquina);
+  border: 2px solid currentColor;
+  padding: .1rem .55rem;
+}
+.no-repeat { font-family: var(--f-maquina); }
+.no-repeat__label {
+  background: var(--tinta);
+  color: var(--neon);
+  padding: 0 .35em;
+}
+
+/* ---------- 8. CONTATO ---------- */
+.contatos {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.contato {
+  /* reset pra o <button> do Discord ficar igual aos links */
+  font: inherit;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  background: #000;
+  color: var(--papel);
+  border: 2px solid var(--neon);
+  padding: 1rem 1.2rem;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.contato__rede {
+  font-family: var(--f-cartaz);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: 1.4rem;
+  color: var(--neon);
+}
+.contato__user { font-family: var(--f-maquina); }
+.contato__dica { font-size: .8rem; opacity: .75; }
+.contato:hover,
+.contato:focus-visible { background: var(--neon); color: #000; }
+.contato:hover .contato__rede,
+.contato:focus-visible .contato__rede { color: #000; }
+.aviso-copia {
+  min-height: 1.6em;
+  margin-top: 1rem;
+  font-family: var(--f-maquina);
+  color: var(--fita);
+}
+
+/* ---------- 9. RODAPÉ ---------- */
+.rodape {
+  text-align: center;
+  padding: 3rem 1rem 3.5rem;
+  border-top: 2px dashed #333;
+  display: grid;
+  justify-items: center;
+  gap: .8rem;
+  font-family: var(--f-maquina);
+}
+.rodape .selo { font-size: 1rem; transform: rotate(-2deg); margin-bottom: .8rem; }
+.rodape__mini { font-size: .85rem; color: #bdb8ad; }
+
+/* ---------- 10. ANIMAÇÕES ---------- */
+
+/* "Papel colando": o JS adiciona .js no <html> e .colado quando o
+   elemento aparece na tela. Sem JS, nada fica escondido. */
+.colar { transform: rotate(var(--rot, 0deg)); }
+.js .colar {
+  opacity: 0;
+  transform: translateY(24px) scale(1.08) rotate(calc(var(--rot, 0deg) - 7deg));
+  transition:
+    opacity .45s ease-out,
+    transform .7s cubic-bezier(.2, 1.5, .4, 1); /* passa do ponto e volta: efeito "tapa" */
+}
+.js .colar.colado {
+  opacity: 1;
+  transform: rotate(var(--rot, 0deg));
+}
+
+@keyframes balancar {
+  from { transform: rotate(calc(var(--ang) - 1deg)) translateY(-2px); }
+  to   { transform: rotate(calc(var(--ang) + 1deg)) translateY(2px); }
+}
+@keyframes brilho {
+  0%, 55% { background-position: 160% 0, 0 0; }
+  100%    { background-position: -60% 0, 0 0; }
+}
+@keyframes chama {
+  from { transform: scaleY(.92) skewX(-1deg); }
+  to   { transform: scaleY(1.05) skewX(1deg); }
+}
+@keyframes relampago {
+  0%, 88%, 92%, 100% { opacity: 0; }
+  89%, 91%           { opacity: .9; }
+  90%                { opacity: .2; }
+}
+
+/* ---------- 11. TELAS MAIORES ---------- */
+@media (min-width: 640px) {
+  .gostos { grid-template-columns: repeat(2, 1fr); align-items: start; }
+  .contatos { grid-template-columns: repeat(2, 1fr); }
+  .faixa { padding: 1.5rem 1.6rem; gap: 1.4rem; }
+  .faixa__num { font-size: 3rem; }
+}
+
+@media (min-width: 900px) {
+  /* Capa em duas colunas: foto à esquerda, título à direita */
+  .capa {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      "topo  topo"
+      "foto  titulo"
+      "foto  sub"
+      "play  play";
+    align-items: center;
+    align-content: center;
+    padding: 2rem 6vw;
+    column-gap: 2rem;
+  }
+  .capa__topo     { grid-area: topo; }
+  .capa__foto-area{ grid-area: foto; width: min(100%, 400px); }
+  .capa__foto-area .fita { left: -100%; width: 420%; } /* fita atravessa a tela toda */
+  .titulo-area    { grid-area: titulo; margin-top: 0; align-self: end; }
+  .subtitulo      { grid-area: sub; align-self: start; }
+  .aperta-play    { grid-area: play; }
+  .titulo { font-size: clamp(2.6rem, 5.3vw, 5.6rem); }
+  .selo--mini { font-size: .55rem; }
+
+  .intro { grid-template-columns: .8fr 1.2fr; align-items: center; gap: 3rem; }
+  .intro .foto { width: 100%; }
+  .intro .papel { font-size: 1.15rem; padding: 2.2rem 2.2rem 3rem; }
+
+  .gostos { grid-template-columns: repeat(3, 1fr); }
+  .gostos .foto { width: 100%; grid-row: span 2; }
+  .contatos { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---------- 12. MOVIMENTO REDUZIDO ----------
+   Quem ativou "reduzir movimento" no sistema (enjoo, labirintite etc.)
+   não recebe animação nenhuma: tudo aparece parado no lugar final. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .colar { opacity: 1; transform: rotate(var(--rot, 0deg)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

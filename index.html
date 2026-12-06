@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<!-- lang="pt-BR": avisa navegador e leitor de tela que o texto é português -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- Sem isso o celular "finge" ser um PC e mostra tudo minúsculo -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guilherme Yauri · MmM3</title>
+  <meta name="description" content="Guilherme Yauri (lilparafuso): estudante do IFSP Catanduva aprendendo Python. Projetos, gostos e contato.">
+  <meta name="theme-color" content="#0a0a0b">
+  <!-- Ícone da aba feito em SVG direto aqui, sem arquivo extra -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23b6ff1a'%3EY%3C/text%3E%3C/svg%3E">
+
+  <!-- Fontes do Google Fonts. "preconnect" adianta a conexão; display=swap mostra o texto
+       com uma fonte do sistema enquanto a fonte bonita baixa (o texto nunca fica invisível) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Permanent+Marker&family=Special+Elite&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Marca que o JS está ligado ANTES de desenhar a página.
+       O CSS só esconde os papéis (pra animar a colagem) quando essa classe existe. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- "defer": o JS só roda depois do HTML pronto, sem travar o carregamento -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Link escondido que aparece ao apertar Tab: pula direto pro conteúdo (acessibilidade) -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== CAPA DA MIXTAPE ===================== -->
+  <header class="capa">
+    <!-- Céu de tempestade: só decoração, por isso aria-hidden (leitor de tela ignora) -->
+    <div class="ceu" aria-hidden="true">
+      <svg class="raio" viewBox="0 0 60 200"><path d="M38 0 L14 92 L30 92 L8 200 L52 74 L34 74 L50 0 Z"/></svg>
+    </div>
+
+    <div class="capa__topo">
+      <span class="pixo pixo--vermelho" aria-hidden="true">MmM3</span>
+      <!-- Mini selo da capa (o grande fica no rodapé) -->
+      <span class="selo selo--mini" aria-hidden="true">
+        <span class="selo__topo">contém</span>
+        <span class="selo__meio">CÓDIGO</span>
+        <span class="selo__base">EXPLÍCITO</span>
+      </span>
+    </div>
+
+    <div class="capa__foto-area">
+      <!-- figure = foto + legenda. A classe "rasgado" corta a borda em zigue-zague -->
+      <figure class="foto rasgado rasgado--a colar" style="--rot:-3deg">
+        <img src="img/capa.webp" width="788" height="1400"
+             alt="Guilherme tirando selfie no espelho: boné branco, jaqueta corta-vento cinza, camiseta branca, calça jeans larga cinza com corrente e tênis cinza.">
+      </figure>
+      <!-- Alvo de mira desenhado em SVG -->
+      <svg class="mira" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="16"/>
+        <path d="M50 4 V30 M50 70 V96 M4 50 H30 M70 50 H96"/>
+      </svg>
+      <span class="pixo pixo--vertical" aria-hidden="true">YAURI</span>
+      <!-- Fitas de cena do crime atravessando a foto -->
+      <div class="fita fita--1" aria-hidden="true"><span>CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS ·</span></div>
+      <div class="fita fita--2" aria-hidden="true"><span>DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE ·</span></div>
+    </div>
+
+    <div class="titulo-area">
+      <!-- Chamas em SVG atrás do título -->
+      <svg class="chamas" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fogo" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#e2231a"/>
+            <stop offset=".55" stop-color="#ff7a00"/>
+            <stop offset="1" stop-color="#ffd60a"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#fogo)" d="M0 120 C10 90 4 70 18 46 C22 70 30 78 36 66 C40 40 52 30 50 6 C66 30 72 58 66 80 C76 70 82 58 84 40 C96 62 98 82 92 96 C104 88 110 72 120 64 C122 82 128 92 140 74 C146 52 160 40 158 14 C176 40 180 68 172 88 C184 80 190 66 196 50 C206 70 208 86 204 100 C216 90 222 76 236 70 C236 52 250 36 252 4 C268 34 272 62 262 86 C274 78 282 64 288 52 C298 72 300 88 294 100 C306 90 314 74 322 62 C326 80 334 88 342 76 C348 52 362 40 362 18 C380 44 384 72 376 92 C386 84 394 72 400 60 L400 120 Z"/>
+      </svg>
+      <h1 class="titulo">
+        <span class="titulo__linha">GUILHERME</span>
+        <span class="titulo__linha">YAURI</span>
+      </h1>
+      <p class="aka">aka <strong>lil parafuso</strong></p>
+    </div>
+
+    <p class="subtitulo">
+      <span class="tarja">MmM3</span>
+      <span class="subtitulo__vol">a mixtape · vol. 1</span>
+    </p>
+
+    <a class="aperta-play" href="#conteudo">▼ aperta o play</a>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== QUEM SOU EU ===================== -->
+    <section class="secao" aria-labelledby="t-intro">
+      <h2 id="t-intro" class="secao__titulo"><span class="secao__num">00</span> Intro</h2>
+
+      <div class="intro">
+        <figure class="foto rasgado rasgado--b colar" style="--rot:2deg">
+          <img src="img/capuz.webp" width="787" height="1400" loading="lazy"
+               alt="Selfie de baixo para cima: Guilherme de moletom cinza com capuz, brincos e fone sem fio, com o céu branco ao fundo.">
+        </figure>
+
+        <div class="papel rasgado rasgado--c colar" style="--rot:-1deg">
+          <p class="papel__etiqueta">quem sou eu</p>
+          <p>Sou o <strong>Guilherme Yauri</strong>, <strong>lilparafuso</strong> no GitHub. Sou aluno do <strong>IFSP Catanduva</strong> e estou aprendendo <strong>Python</strong>.</p>
+          <p>O que eu curto na programação é <strong>resolver problemas por meio da tecnologia</strong>.</p>
+          <p>Fora do PC eu treino <strong>jiu-jitsu</strong> e <strong>muay thai</strong> e vou pra <strong>academia</strong>. No resto do tempo, tô no computador fazendo de tudo um pouco.</p>
+          <span class="pixo pixo--vermelho pixo--canto" aria-hidden="true">MmM3</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="fita fita--divisor" aria-hidden="true"><span>CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS ·</span></div>
+
+    <!-- ===================== TRACKLIST (PROJETOS) ===================== -->
+    <section class="secao" aria-labelledby="t-tracklist">
+      <h2 id="t-tracklist" class="secao__titulo"><span class="secao__num">01</span> Tracklist</h2>
+      <p class="secao__sub">cada projeto é uma faixa</p>
+
+      <!-- <ol> = lista numerada: faz sentido pra uma tracklist -->
+      <ol class="tracklist">
+        <li class="faixa faixa--destaque colar" style="--rot:-.6deg">
+          <span class="faixa__num" aria-hidden="true">01</span>
+          <div class="faixa__corpo">
+            <h3 class="faixa__nome">Yauri AutoReserva</h3>
+            <p>Reserva sozinho as refeições do RU no sistema de reservas do campus, pra eu e meus amigos não esquecermos de reservar.</p>
+            <ul class="faixa__detalhes">
+              <li>Painel web em Flask</li>
+              <li>Agendador com retentativas</li>
+              <li>Extensão de Chrome que renova as sessões</li>
+              <li>Página do aluno que vira app (PWA)</li>
+              <li>Avisos por e-mail via Resend</li>
+              <li>Testes com pytest, rodando numa VPS</li>
+            </ul>
+            <p class="faixa__feat"><span class="feat">feat.</span> Python · Flask · pytest · PWA · Chrome Extension · Resend · VPS</p>
+            <p class="faixa__repo">repositório
+              <!-- Tarja de "censurado": o texto de verdade fica ali dentro pra leitor de tela -->
+              <span class="censura">privado</span>
+            </p>
+          </div>
+        </li>
+
+        <li class="faixa colar" style="--rot:.5deg">
+          <span class="faixa__num" aria-hidden="true">02</span>
+          <div class="faixa__corpo">
+            <h3 class="faixa__nome">GEClima</h3>
+            <p>Boletim climático diário e automático: coleta notícias reais sobre clima por RSS e usa IA para escolher as 5 mais relevantes, com histórico dos boletins.</p>
+            <p class="faixa__feat"><span class="feat">feat.</span> RSS · IA (Gemini)</p>
+            <a class="botao" href="https://playground.davidcarlo.tech/geclima" target="_blank" rel="noopener">ouvir a faixa ↗<span class="sr"> (abre o GEClima em nova aba)</span></a>
+          </div>
+        </li>
+
+        <li class="faixa colar" style="--rot:-.4deg">
+          <span class="faixa__num" aria-hidden="true">03</span>
+          <div class="faixa__corpo">
+            <h3 class="faixa__nome">Plataforma E17</h3>
+            <p>Plataforma que reúne incubadoras socioculturais num ecossistema só: cada incubadora tem subdomínio, marca e gestão próprios, com usuários, mentores, projetos e indicadores.</p>
+            <a class="botao" href="https://plataformae17.com.br" target="_blank" rel="noopener">ouvir a faixa ↗<span class="sr"> (abre a Plataforma E17 em nova aba)</span></a>
+          </div>
+        </li>
+
+        <li class="faixa colar" style="--rot:.7deg">
+          <span class="faixa__num" aria-hidden="true">04</span>
+          <div class="faixa__corpo">
+            <h3 class="faixa__nome">DavidCarlo.tech</h3>
+            <p>Site com o lema “Educação, cultura e inovação”.</p>
+            <a class="botao" href="https://davidcarlo.tech" target="_blank" rel="noopener">ouvir a faixa ↗<span class="sr"> (abre DavidCarlo.tech em nova aba)</span></a>
+          </div>
+        </li>
+
+        <li class="faixa faixa--bonus colar" style="--rot:-.5deg">
+          <span class="faixa__num" aria-hidden="true">05</span>
+          <div class="faixa__corpo">
+            <h3 class="faixa__nome">lilparafuso.github.io <span class="bonus">bonus track</span></h3>
+            <p>Este site. HTML, CSS e JavaScript puros, sem framework: as texturas, a fita e o selo foram todos feitos em código.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================== GOSTOS ===================== -->
+    <section class="secao" aria-labelledby="t-gostos">
+      <h2 id="t-gostos" class="secao__titulo"><span class="secao__num">02</span> Samples</h2>
+      <p class="secao__sub">as coisas que eu curto</p>
+
+      <div class="gostos">
+        <article class="papel rasgado rasgado--a colar" style="--rot:-2deg">
+          <h3 class="papel__etiqueta">no fone</h3>
+          <p>Trap underground.</p>
+          <ul class="lista-tags">
+            <li>Phl Notunrboy</li><li>Playboi Carti</li><li>LUCKI</li><li>Nine Vicious</li>
+            <li>Nettspend</li><li>Guap508</li><li>Pz'</li>
+          </ul>
+          <p class="no-repeat"><span class="no-repeat__label">no repeat agora:</span> <strong>Subliminals</strong> · Pz'</p>
+        </article>
+
+        <article class="papel papel--escuro rasgado rasgado--b colar" style="--rot:1.5deg">
+          <h3 class="papel__etiqueta">no tatame</h3>
+          <ul class="lista-tags">
+            <li>Jiu-jitsu</li><li>Muay thai</li><li>Academia</li>
+          </ul>
+        </article>
+
+        <article class="papel rasgado rasgado--c colar" style="--rot:-1deg">
+          <h3 class="papel__etiqueta">no controle</h3>
+          <p>Jogava muito <strong>Fortnite</strong>, <strong>Roblox</strong> com os amigos e <strong>Minecraft</strong>. Dei uma parada em tudo.</p>
+          <p>Agora tô aprendendo <strong>xadrez</strong>. ♟</p>
+        </article>
+
+        <article class="papel papel--roxo rasgado rasgado--a colar" style="--rot:2deg">
+          <h3 class="papel__etiqueta">na tela</h3>
+          <p><strong>Dr. Stone</strong></p>
+        </article>
+
+        <article class="papel rasgado rasgado--b colar" style="--rot:-1.5deg">
+          <h3 class="papel__etiqueta">no fit</h3>
+          <p>Streetwear com referências do trap.</p>
+        </article>
+
+        <figure class="foto rasgado rasgado--c colar" style="--rot:3deg">
+          <img src="img/selfie.webp" width="787" height="1400" loading="lazy"
+               alt="Selfie de Guilherme de camiseta preta, cabelo com mechas claras e brincos, numa sala de paredes claras.">
+        </figure>
+      </div>
+    </section>
+
+    <div class="fita fita--divisor fita--inversa" aria-hidden="true"><span>DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE ·</span></div>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section class="secao" aria-labelledby="t-contato">
+      <h2 id="t-contato" class="secao__titulo"><span class="secao__num">03</span> Outro</h2>
+      <p class="secao__sub">chama aí</p>
+
+      <ul class="contatos">
+        <li><a class="contato colar" style="--rot:-1deg" href="https://github.com/lilparafuso" target="_blank" rel="noopener">
+          <span class="contato__rede">GitHub</span><span class="contato__user">lilparafuso</span></a></li>
+        <li><a class="contato colar" style="--rot:1deg" href="https://instagram.com/guiyauri" target="_blank" rel="noopener">
+          <span class="contato__rede">Instagram</span><span class="contato__user">@guiyauri</span></a></li>
+        <li><a class="contato colar" style="--rot:-.5deg" href="https://x.com/guiyauri" target="_blank" rel="noopener">
+          <span class="contato__rede">X / Twitter</span><span class="contato__user">@guiyauri</span></a></li>
+        <li>
+          <!-- Discord não tem link de perfil simples: o botão copia o usuário -->
+          <button class="contato colar" style="--rot:.8deg" type="button" data-copiar="lilkhan8000">
+            <span class="contato__rede">Discord</span><span class="contato__user">@lilkhan8000</span>
+            <span class="contato__dica">toque pra copiar</span>
+          </button>
+        </li>
+      </ul>
+      <!-- aria-live: o leitor de tela anuncia quando esse texto muda -->
+      <p class="aviso-copia" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="selo" role="img" aria-label="Selo: contém código explícito">
+      <span class="selo__topo">contém</span>
+      <span class="selo__meio">CÓDIGO</span>
+      <span class="selo__base">EXPLÍCITO</span>
+    </div>
+    <p>© 2026 Guilherme Yauri · <span class="pixo-txt">MmM3</span></p>
+    <p class="rodape__mini">IFSP Catanduva · aprendendo Python</p>
+  </footer>
+</body>
+</html>
